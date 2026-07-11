@@ -8,9 +8,8 @@ Proyecto desarrollado para la Evaluación Final Transversal (EFT) de la asignatu
 
 ## 2. Integrantes del equipo
 
-- [COMPLETAR: Nombre Apellido]
-- [COMPLETAR: Nombre Apellido]
-- [COMPLETAR: Nombre Apellido]
+Francisco Silva
+Nicolás Briones
 
 ## 3. Arquitectura general
 
