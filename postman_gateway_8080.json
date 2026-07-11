@@ -1,0 +1,183 @@
+{
+  "info": {
+    "name": "DeepCut Distro - API Gateway puerto 8080 (10 microservicios)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 GET clientes por Gateway",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/clientes/"
+      }
+    },
+    {
+      "name": "02 GET vinilos por Gateway",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/vinilos/"
+      }
+    },
+    {
+      "name": "03 POST pedido por Gateway",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/pedidos/",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"clienteId\": 1,\n  \"viniloId\": 1,\n  \"cantidad\": 2\n}",
+          "options": { "raw": { "language": "json" } }
+        }
+      }
+    },
+    {
+      "name": "04 GET pedidos por Gateway",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/pedidos/"
+      }
+    },
+    {
+      "name": "05 POST pago por Gateway",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/pagos/",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pedidoId\": 1,\n  \"metodo\": \"TARJETA\",\n  \"monto\": 700000\n}",
+          "options": { "raw": { "language": "json" } }
+        }
+      }
+    },
+    {
+      "name": "06 GET pagos por Gateway",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/pagos/"
+      }
+    },
+    {
+      "name": "07 POST despacho por Gateway",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/despachos/",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pedidoId\": 1,\n  \"direccion\": \"Av. Siempre Viva 742\",\n  \"comuna\": \"Santiago\"\n}",
+          "options": { "raw": { "language": "json" } }
+        }
+      }
+    },
+    {
+      "name": "08 GET despachos por Gateway",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/despachos/"
+      }
+    },
+    {
+      "name": "09 POST inventario por Gateway",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/inventarios/",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"viniloId\": 1,\n  \"sucursal\": \"Sucursal Central\",\n  \"cantidadDisponible\": 20,\n  \"stockMinimo\": 5\n}",
+          "options": { "raw": { "language": "json" } }
+        }
+      }
+    },
+    {
+      "name": "10 GET inventarios por Gateway",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/inventarios/"
+      }
+    },
+    {
+      "name": "11 PATCH descontar stock inventario por Gateway",
+      "request": {
+        "method": "PATCH",
+        "url": "http://localhost:8080/api/inventarios/1/descontar",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cantidad\": 2\n}",
+          "options": { "raw": { "language": "json" } }
+        }
+      }
+    },
+    {
+      "name": "12 POST notificacion por Gateway",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/notificaciones/",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"destinatarioId\": 1,\n  \"tipo\": \"PEDIDO\",\n  \"referenciaId\": 1,\n  \"mensaje\": \"Tu pedido fue creado correctamente\"\n}",
+          "options": { "raw": { "language": "json" } }
+        }
+      }
+    },
+    {
+      "name": "13 GET notificaciones por Gateway",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/notificaciones/"
+      }
+    },
+    {
+      "name": "14 PATCH marcar notificacion como leida por Gateway",
+      "request": {
+        "method": "PATCH",
+        "url": "http://localhost:8080/api/notificaciones/1/leer"
+      }
+    },
+    {
+      "name": "15 POST descuento por Gateway",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/descuentos/",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo\": \"VERANO10\",\n  \"descripcion\": \"Descuento de verano\",\n  \"porcentaje\": 10,\n  \"fechaInicio\": \"2026-01-01T00:00:00\",\n  \"fechaTermino\": \"2026-12-31T23:59:59\"\n}",
+          "options": { "raw": { "language": "json" } }
+        }
+      }
+    },
+    {
+      "name": "16 GET descuentos por Gateway",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/descuentos/"
+      }
+    },
+    {
+      "name": "17 GET validar descuento por codigo por Gateway",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/descuentos/validar/VERANO10"
+      }
+    }
+  ]
+}

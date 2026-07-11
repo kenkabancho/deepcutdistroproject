@@ -1,0 +1,58 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: cliente-service
+          uri: ${CLIENTE_SERVICE_URL:lb://CLIENTE-SERVICE}
+          predicates:
+            - Path=/api/clientes/**
+        - id: vinilo-service
+          uri: ${VINILO_SERVICE_URL:lb://VINILO-SERVICE}
+          predicates:
+            - Path=/api/vinilos/**
+        - id: pedido-service
+          uri: ${PEDIDO_SERVICE_URL:lb://PEDIDO-SERVICE}
+          predicates:
+            - Path=/api/pedidos/**
+        - id: pago-service
+          uri: ${PAGO_SERVICE_URL:lb://PAGO-SERVICE}
+          predicates:
+            - Path=/api/pagos/**
+        - id: despacho-service
+          uri: ${DESPACHO_SERVICE_URL:lb://DESPACHO-SERVICE}
+          predicates:
+            - Path=/api/despachos/**
+        - id: inventario-service
+          uri: ${INVENTARIO_SERVICE_URL:lb://INVENTARIO-SERVICE}
+          predicates:
+             - Path=/api/inventarios/**
+        - id: notificacion-service
+          uri: ${NOTIFICACION_SERVICE_URL:lb://NOTIFICACION-SERVICE}
+          predicates:
+            - Path=/api/notificaciones/**
+        - id: descuento-service
+          uri: ${DESCUENTO_SERVICE_URL:lb://DESCUENTO-SERVICE}
+          predicates:
+            - Path=/api/descuentos/**
+
+management:
+  endpoint:
+    gateway:
+      access: read-only
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+
+eureka:
+  client:
+    enabled: ${EUREKA_ENABLED:true}
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true

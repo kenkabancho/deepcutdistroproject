@@ -1,0 +1,137 @@
+services:
+  - type: web
+    name: demo-fullstack-cliente
+    runtime: docker
+    plan: free
+    dockerfilePath: ./render/docker/cliente-service.Dockerfile
+    dockerContext: .
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: EUREKA_ENABLED
+        value: false
+
+  - type: web
+    name: demo-fullstack-vinilo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./render/docker/vinilo-service.Dockerfile
+    dockerContext: .
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: EUREKA_ENABLED
+        value: false
+
+  - type: web
+    name: demo-fullstack-pedido
+    runtime: docker
+    plan: free
+    dockerfilePath: ./render/docker/pedido-service.Dockerfile
+    dockerContext: .
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: EUREKA_ENABLED
+        value: false
+      - key: APP_DISCOVERY_ENABLED
+        value: false
+      - key: CLIENTE_SERVICE_URL
+        value: https://demo-fullstack-cliente.onrender.com
+      - key: PRODUCTO_SERVICE_URL
+        value: https://demo-fullstack-vinilo.onrender.com
+
+  - type: web
+    name: demo-fullstack-pago
+    runtime: docker
+    plan: free
+    dockerfilePath: ./render/docker/pago-service.Dockerfile
+    dockerContext: .
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: EUREKA_ENABLED
+        value: false
+      - key: APP_DISCOVERY_ENABLED
+        value: false
+      - key: PEDIDO_SERVICE_URL
+        value: https://demo-fullstack-pedido.onrender.com
+
+  - type: web
+    name: demo-fullstack-despacho
+    runtime: docker
+    plan: free
+    dockerfilePath: ./render/docker/despacho-service.Dockerfile
+    dockerContext: .
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: EUREKA_ENABLED
+        value: false
+      - key: APP_DISCOVERY_ENABLED
+        value: false
+      - key: PEDIDO_SERVICE_URL
+        value: https://demo-fullstack-pedido.onrender.com
+
+  - type: web
+    name: demo-fullstack-inventario
+    runtime: docker
+    plan: free
+    dockerfilePath: ./render/docker/inventario-service.Dockerfile
+    dockerContext: .
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: EUREKA_ENABLED
+        value: false
+      - key: APP_DISCOVERY_ENABLED
+        value: false
+      - key: VINILO_SERVICE_URL
+        value: https://demo-fullstack-vinilo.onrender.com
+
+  - type: web
+    name: demo-fullstack-notificacion
+    runtime: docker
+    plan: free
+    dockerfilePath: ./render/docker/notificacion-service.Dockerfile
+    dockerContext: .
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: EUREKA_ENABLED
+        value: false
+      - key: APP_DISCOVERY_ENABLED
+        value: false
+      - key: PEDIDO_SERVICE_URL
+        value: https://demo-fullstack-pedido.onrender.com
+
+  - type: web
+    name: demo-fullstack-descuento
+    runtime: docker
+    plan: free
+    dockerfilePath: ./render/docker/descuento-service.Dockerfile
+    dockerContext: .
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: EUREKA_ENABLED
+        value: false
+
+  - type: web
+    name: demo-fullstack-gateway
+    runtime: docker
+    plan: free
+    dockerfilePath: ./render/docker/api-gateway.Dockerfile
+    dockerContext: .
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: EUREKA_ENABLED
+        value: false
+      - key: CLIENTE_SERVICE_URL
+        value: https://demo-fullstack-cliente.onrender.com
+      - key: VINILO_SERVICE_URL
+        value: https://demo-fullstack-vinilo.onrender.com
+      - key: PEDIDO_SERVICE_URL
+        value: https://demo-fullstack-pedido.onrender.com
+      - key: PAGO_SERVICE_URL
+        value: https://demo-fullstack-pago.onrender.com
+      - key: DESPACHO_SERVICE_URL
+        value: https://demo-fullstack-despacho.onrender.com
+      - key: INVENTARIO_SERVICE_URL
+        value: https://demo-fullstack-inventario.onrender.com
+      - key: NOTIFICACION_SERVICE_URL
+        value: https://demo-fullstack-notificacion.onrender.com
+      - key: DESCUENTO_SERVICE_URL
+        value: https://demo-fullstack-descuento.onrender.com
